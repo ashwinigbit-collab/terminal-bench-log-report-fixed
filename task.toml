@@ -1,0 +1,29 @@
+artifacts = ["report.json"]
+
+[task]
+name = "dynamo/log-report"
+description = "Parse an Apache-style access log into a small JSON summary report."
+
+[metadata]
+category = "data_processing_and_etl"
+subcategory = "text_processing"
+task_objective = "transform an Apache-style access log into a JSON summary report"
+artifact_type = "json_file"
+expert_time_estimate_hours = 0.3
+model_tested = "GPT-5.4"
+agent_tested = "Terminus-2"
+difficulty_explanation = "Parse a small access log and emit summary statistics."
+solution_explanation = "Read the log, count requests and generate the required JSON summary."
+verification_explanation = "Validate that the generated JSON report contains the expected values."
+
+[verifier]
+timeout_sec = 120
+
+[environment]
+build_timeout_sec = 600
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+allow_internet = false
+mcp_servers = []
